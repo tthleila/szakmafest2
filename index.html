@@ -1,0 +1,1048 @@
+﻿<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>1. Mátészalkai SzakmaFeszt</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* 🌞 SzakmaFeszt — Világos, fesztiválos egységes dizájn (fekete betűszín) */
+        body {
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #fffefb;
+            color: #000;
+            line-height: 1.6;
+        }
+
+        /* 🔆 Fejléc */
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, #ffb300, #ffcc80);
+            color: #000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.6rem;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 4px rgba(255,255,255,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* 🖼️ Slideshow */
+        .slideshow {
+            position: relative;
+            max-width: 850px;
+            margin: 2rem auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .slide {
+            display: none;
+        }
+
+            .slide img {
+                width: 100%;
+                border-radius: 20px;
+                transition: transform 1s ease-in-out;
+            }
+
+        .active {
+            display: block;
+        }
+
+        .slide img:hover {
+            transform: scale(1.03);
+        }
+
+        /* 🗺️ Alaprajz szekció */
+        #alaprajz {
+            padding: 3rem 1rem;
+            background: linear-gradient(180deg, #fff8e1, #fffefb);
+            text-align: center;
+            color: #000;
+        }
+
+            #alaprajz h2 {
+                margin-bottom: 2rem;
+                color: #ff8f00;
+                font-size: 2rem;
+            }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .column {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+            .column.line::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                width: 2px;
+                background: rgba(0,0,0,0.1);
+                z-index: -1;
+            }
+
+        /* 🏢 Cégdobozok */
+        .ceg-box {
+            padding: 1rem 1.3rem;
+            border-radius: 14px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            text-align: center;
+            width: 90%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+            .ceg-box:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+            }
+
+        /* 🎨 Színes, de egységes fekete betűvel */
+        .purple {
+            background: #ce93d8;
+        }
+
+        .blue {
+            background: #4fc3f7;
+        }
+
+        .darkblue {
+            background: #81d4fa;
+        }
+
+        .red {
+            background: #ef9a9a;
+        }
+
+        .green {
+            background: #a5d6a7;
+        }
+
+        .orange {
+            background: #ffcc80;
+        }
+
+        .yellow {
+            background: #fff176;
+        }
+
+        .cyan {
+            background: #80deea;
+        }
+
+        /* 📜 Cégek listája */
+        #ceglista {
+            padding: 3rem 1rem;
+            max-width: 1000px;
+            margin: auto;
+            color: #000;
+        }
+
+            #ceglista h2 {
+                text-align: center;
+                margin-bottom: 2.5rem;
+                color: #f57c00;
+                font-size: 2rem;
+            }
+
+        .ceg {
+            background: #fffefb;
+            border-radius: 18px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border: 1px solid #fff3e0;
+            color: #000;
+        }
+
+            .ceg:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            }
+
+            .ceg img {
+                width: 130px;
+                border-radius: 10px;
+                margin-bottom: 1rem;
+            }
+
+            .ceg h3 {
+                margin-top: 0;
+                color: #000;
+                font-size: 1.3rem;
+            }
+
+        /* 🟡 Mini menü */
+        .mini-menu {
+            margin-top: 1rem;
+        }
+
+            .mini-menu button {
+                background: linear-gradient(90deg, #ffca28, #ffb300);
+                color: #000;
+                border: none;
+                padding: 0.6rem 1.2rem;
+                margin-right: 0.5rem;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-weight: 600;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            }
+
+                .mini-menu button:hover {
+                    background: linear-gradient(90deg, #ffb300, #ff9800);
+                    transform: scale(1.05);
+                }
+
+        /* 🖼️ Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+            .modal img {
+                max-width: 80%;
+                border-radius: 12px;
+                box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+            }
+
+        .close {
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+        }
+
+        /* 🔝 Vissza gomb */
+        .back-to-top {
+            display: inline-block;
+            margin-top: 1.5rem;
+            background: linear-gradient(90deg, #ffca28, #ffb300);
+            color: #000;
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+            .back-to-top:hover {
+                background: linear-gradient(90deg, #ffb300, #ff9800);
+                transform: scale(1.05);
+            }
+
+        /* 📱 Reszponzív */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            #alaprajz h2, #ceglista h2 {
+                font-size: 1.6rem;
+            }
+
+            .ceg-box {
+                width: 100%;
+            }
+
+            .column.line::before {
+                display: none;
+            }
+        }
+
+        /* 💭 Gondolatfelhő (tooltip) stílus */
+        .tooltip {
+            position: absolute;
+            background: #fffde7;
+            border: 2px solid #ffca28;
+            color: #000;
+            padding: 10px 14px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            font-size: 0.9rem;
+            max-width: 220px;
+            z-index: 10;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+            .tooltip::after {
+                content: "";
+                position: absolute;
+                bottom: -10px;
+                left: 20px;
+                width: 0;
+                height: 0;
+                border: 10px solid transparent;
+                border-top-color: #ffca28;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #cel {
+            background: linear-gradient(135deg, #fff8e1, #fffefb);
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #000;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+            #cel h2 {
+                font-size: 2rem;
+                color: #ff8f00;
+                margin-bottom: 1.5rem;
+            }
+
+            #cel p {
+                max-width: 800px;
+                margin: auto;
+                font-size: 1.1rem;
+                line-height: 1.7;
+                color: #333;
+            }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+            .fade-in.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        body {
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+            body.loaded {
+                opacity: 1;
+            }
+
+        header h1 {
+            transform: translateY(-50px);
+            opacity: 0;
+            transition: all 1.2s ease-out;
+        }
+
+            header h1.show {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        /* 🔹 Betöltés animáció */
+        body {
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        /* Header animáció */
+        header h1 {
+            transform: translateY(-50px);
+            opacity: 0;
+            transition: all 1.2s ease-out;
+        }
+
+        /* Fade-up animáció minden szekcióhoz */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        /* Cégek dobozainak animáció */
+        .ceg {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease-out;
+        }
+
+        /* Show class hozzáadásakor */
+        body.loaded {
+            opacity: 1;
+        }
+
+        header h1.show,
+        .fade-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ceg.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh);
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+        }
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+            .modal img {
+                max-width: 90%;
+                max-height: 90%;
+                border-radius: 10px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            .close:hover {
+                color: #ffcc80;
+            }
+    </style>
+</head>
+<body>
+    <div id="floating-bg"></div>
+
+    <!-- FEJLÉC -->
+    <header>
+        <h1>Üdvözlünk az 1. Mátészalkai SzakmaFeszt oldalán</h1>
+        <p><em>"Fedezd fel a jövőd szakmáit!"</em></p>
+        <div class="slideshow">
+            <div class="slide active"><img src="Tömeg1.jpg" alt="Kép 1"></div>
+            <div class="slide"><img src="Tömeg2.jpg" alt="Kép 2"></div>
+            <div class="slide"><img src="Színpad1.jpg" alt="Kép 3"></div>
+            <div class="slide"><img src="Tömeg3.jpg" alt="Kép 4"></div>
+        </div>
+         <section id="cel" class="fade-up">
+                <div class="container">
+                    <h2>Rendezvény célja</h2>
+                    <p>
+                        A 1. Mátészalkai SzakmaFeszt célja, hogy egy helyre gyűjtse a régió meghatározó vállalkozásait,
+                        oktatási intézményeit és szakembereit. Az esemény lehetőséget teremt a tapasztalatcserére,
+                        az új technológiák és fejlesztések bemutatására, valamint a fiatalok pályaválasztásának támogatására.
+                    </p>
+                </div>
+            </section>
+    </header>
+
+    <!-- ALAPRAJZ -->
+    <section id="alaprajz" class="fade-up">
+        <h2>Felülnézeti alaprajz</h2>
+        <div class="grid">
+
+            <!-- 1. oszlop -->
+            <div class="column line">
+                <div class="ceg-box purple" data-info="Mátészalkai Esze Tamás Gimnázium
+Cím: 4700 Mátészalka, Kazinczy u. 7.
+Email: eszegimi@gmail.com" onclick="location.href='#ceg1'">
+                    Mátészalkai Esze Tamás Gimnázium
+                </div>
+                <div class="ceg-box blue" data-info="MSZC Buday Nagy Antal Technikum
+Cím: 4320 Nagykálló, Korányi Frigyes út 27.
+Email: nagykallo.budai@gmail.com" onclick="location.href='#ceg2'">
+                    MSZC Buda Nagy Antal Technikum
+                </div>
+                <div class="ceg-box red" data-info="Mátészalka Gépészeti Technikum
+Cím: 4700 Mátészalka, Kölcsey u. 12.
+Email: mszgepesz@gmail.com" onclick="location.href='#ceg3'">
+                    Mátészalka Gépész
+                </div>
+                <div class="ceg-box red" data-info="Mátészalka Gépészeti Technikum
+Cím: 4700 Mátészalka, Kölcsey u. 12.
+Email: titkarsag@gepeszeti.hu" onclick="location.href='#ceg4'">
+                    Mátészalka Gépész
+                </div>
+                <div class="ceg-box blue" data-info="Déri Miksa Technikum
+Cím:  4700 Mátészalka, Baross László u. 11
+Kapcsolat: derimiksa@iskola.hu" onclick="location.href='#ceg5'">
+                    Déri Miksa
+                </div>
+            </div>
+
+            <!-- 2. oszlop -->
+            <div class="column line">
+                <div class="ceg-box blue" data-info="Büntetés-végrehajtás
+Cím: 4765 Csenger, Jánosi út 3
+Email: csenger.uk@bv.gov.hu" onclick="location.href='#ceg6'">
+                    Büntetés-végrehajtás
+                </div>
+                <div class="ceg-box yellow" data-info="NOBILIS
+Cím: 4700 Mátészalka, Almáskert u. 14.
+Email: webshop@nobilis.hu" onclick="location.href='#ceg7'">
+                    NOBILIS
+                </div>
+                <div class="ceg-box cyan" data-info="Szatmár Optika Kft.
+Cím: 4400 Mátészalka, Kossuth tér 5.
+Email: info@szatmaroptika.hu" onclick="location.href='#ceg8'">
+                    Szatmár Optika Kft.
+                </div>
+                <div class="ceg-box blue" data-info="MOM Zrt.
+Cím: 4700 Mátészalka, Ipari út 16.
+Email: hr@momzrt.hu" onclick="location.href='#ceg9'">
+                    MOM
+                </div>
+                <div class="ceg-box cyan" data-info="Munka.hu
+Cím: 4400 Mátészalka, Állás utca 3.
+Email: info@munka.hu" onclick="location.href='#ceg10'">
+                    Munka.hu
+                </div>
+            </div>
+
+            <!-- 3. oszlop -->
+            <div class="column line">
+                <div class="ceg-box blue" data-info=" ZEISS
+                     Cím: Mátészalka, Ernst Abbe utca 1-2, 4700
+Email: hr@zeiss.com" onclick="location.href='#ceg11'">
+                    ZEISS
+                </div>
+                <div class="ceg-box purple" data-info="Parmen
+Cím: 4722 Nyírmeggyes, Fehér tag 1171/1.
+Email: parmenkonzerv@parmen.hu" onclick="location.href='#ceg12'">
+                    Parmen
+                </div>
+                <div class="ceg-box red" data-info="Pöttyös Túrórudi
+Cím: 4700 Mátészalka, Ipari út 10.
+Email: vevoszolgalat@frieslandcampina.com" onclick="location.href='#ceg13'">
+                    Pöttyös TúróRudi
+                </div>
+                <div class="ceg-box darkblue" data-info="HOYA
+Cím: 4700 Mátészalka, Ipari út 18.
+Email: info@hoya.com" onclick="location.href='#ceg14'">
+                    HOYA
+                </div>
+                <div class="ceg-box green" data-info="MSG Szerelvénygyártó Kft.
+Cím: 4700 Mátészalka, Ipari út 6.
+Email: msgkft@msgkft.com" onclick="location.href='#ceg15'">
+                    MSG
+                </div>
+                <div class="ceg-box orange" data-info="McDonald’s
+Cím: 4700 Mátészalka, Szabolcs utca 1.
+Email: kapcsolat@mcdonalds.hu" onclick="location.href='#ceg16'">
+                    McDonald’s
+                </div>
+                <div class="ceg-box green" data-info="ÉASZC Baross László
+Cím: 4700 Mátészalka, Baross László út 12-14
+Email: info@baross.hu" onclick="location.href='#ceg17'">
+                    ÉASZC Baross László
+                </div>
+            </div>
+        </div>
+
+        <!-- Tooltip doboz -->
+        <div id="tooltip" class="tooltip"></div>
+    </section>
+
+    <!-- CÉGLISTA -->
+    <section id="ceglista">
+        <h2>Cégek listája (A–Z)</h2>
+
+        <!-- ESZETAMÁS cég -->
+        <div class="ceg" id="ceg1">
+            <h3>Mátészalkai Esze Tamás Gimnázium</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Kazinczy u. 7.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> 06 (44) 502 - 625<br>
+                <strong>Email:</strong> eszegimi@gmail.com
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('szorolapok/esze1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['esze2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- BUDAI cég -->
+        <div class="ceg" id="ceg2">
+            <h3>MSZC Budai Nagy Antal Technikum és Szakgimnázium</h3>
+            <p><strong>Cím:</strong> 4320 Nagykálló Korányi Frigyes út 27.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> 06 (42) 563-140 és 06 (42) 263-104<br>
+                <strong>Email:</strong> nagykallo.budai@gmail.com
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('budai1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['budai2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- GÉPÉSZETI cég -->
+        <div class="ceg" id="ceg3">
+            <h3>Mátészalka Gépészeti Technikum és Kollégium</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Kölcsey u. 12.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> (44) 500-185 és (44) 502-944<br>
+                <strong>Email:</strong> mszgepesz@gmail.com
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('gepesz1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['gepesz2.jpg','gepesz3.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- GÉPÉSZETI cég -->
+        <div class="ceg" id="ceg4">
+            <h3>Mátészalka Gépészeti Technikum és Kollégium</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Kölcsey u. 12.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> (44) 500-185 és (44) 502-944<br>
+                <strong>Email:</strong> titkarsag@gepeszeti.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('gepesz1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['gepesz2.jpg','gepesz3.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- DÉRI cég -->
+        <div class="ceg" id="ceg5">
+            <h3>Déri Miksa Technikum</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Baross László u. 11</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> derimiksa@iskola.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('déri1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['déri2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- BÜNTETÉS cég -->
+        <div class="ceg" id="ceg6">
+            <h3>Büntetés-végrehajtás</h3>
+            <p><strong>Cím:</strong> 4765 Csenger, Jánosi út 3</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Matos Máté bv. ezredes mb. parancsnok<br>
+                <strong>Tel:</strong> 06-44/795-979<br>
+                <strong>Email:</strong> csenger.uk@bv.gov.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('buntetes1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['buntetes2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- NOBILIS cég -->
+        <div class="ceg" id="ceg7">
+            <h3>NOBILIS</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Almáskert u 14</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> +36 30 653 8320<br>
+                <strong>Email:</strong> webshop@nobilis.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('nobilis1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['nobilis2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- SZATMÁROPTIKA cég -->
+        <div class="ceg" id="ceg8">
+            <h3>Szatmár optika KFT.</h3>
+            <p><strong>Cím:</strong> 4400 Mátészalka, Kossuth tér 5.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> info@szatmaroptika.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('szatmaro1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['szatmaro2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- MOM cég -->
+        <div class="ceg" id="ceg9">
+            <h3>MOM</h3>
+            <p><strong>Cím:</strong> Mátészalka, Ipari út 16, 4700</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> HR<br>
+                <strong>Tel:</strong> +36 44 502 105<br>
+                <strong>Email:</strong> hr@momzrt.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('mom1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['rendorseg2.jpg','rendorseg3.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- MUNKA.HU cég -->
+        <div class="ceg" id="ceg10">
+            <h3>Munka.hu</h3>
+            <p><strong>Cím:</strong> 4400 Mátészalka, Állás utca 3.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> info@munka.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('munka1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['munka2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- ZEISS cég -->
+        <div class="ceg" id="ceg11">
+            <h3>ZEISS</h3>
+            <p><strong>Cím:</strong> Mátészalka, Ernst Abbe utca 1-2, 4700</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> HR<br>
+                <strong>Tel:</strong> +36 44 501194<br>
+                <strong>Email:</strong> hr@zeiss.com
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('zeiss3.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['zeiss1.jpg','zeiss2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- PARMEN cég -->
+        <div class="ceg" id="ceg12">
+            <h3>Parmen</h3>
+            <p><strong>Cím:</strong> 4722 Nyírmeggyes, Fehér tag 1171/1.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> HR<br>
+                <strong>Tel:</strong> +36 44 509 036<br>
+                <strong>Email:</strong> parmenkonzerv@parmen.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('parmen1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['parmen2.jpg','parmen3.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- PÖTTYÖS RUDI cég -->
+        <div class="ceg" id="ceg13">
+            <h3>Pöttyös Túrórudi</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Ipari út 10.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Vevőszolgálat<br>
+                <strong>Tel:</strong> 06 80 180 180<br>
+                <strong>Email:</strong> vevoszolgalat@frieslandcampina.com
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('pottyos1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['pottyos2.jpg','pottyos3.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- HOYA cég -->
+        <div class="ceg" id="ceg14">
+            <h3>Hoya</h3>
+            <p><strong>Cím:</strong> Mátészalka, Ipari út 18, 4700</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> HR<br>
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> info@hoya.com
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('hoya1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['hoya2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- MSG cég -->
+        <div class="ceg" id="ceg15">
+            <h3>MSG</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Ipari út 6.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> HR<br>
+                <strong>Tel:</strong> +36/44/500-860<br>
+                <strong>Email:</strong> msgkft@msgkft.com, msgkft@msgkft.t-online.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('msg1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['msg2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- MCDONALDS cég -->
+        <div class="ceg" id="ceg16">
+            <h3>McDonald's</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Szabolcs utca 1.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Vevőszolgálat<br>
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> kapcsolat@mcdonalds.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('meki1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['meki2.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+        <!-- BAROSS cég -->
+        <div class="ceg" id="ceg17">
+            <h3>ÉASZC Baross László</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Baross László út 12-14</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> info@baross.hu
+            </p>
+
+            <div class="mini-menu">
+                <button onclick="openModal('baross1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['baross2.jpg','baross3.jpg'])">Stand képek</button>
+            </div>
+            <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
+        </div>
+
+    </section>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img id="modal-img" src="" alt="Nagy kép">
+    </div>
+
+    <script>
+        // Fejléc slideshow
+        let index = 0;
+        function headerSlideshow() {
+            let slides = document.querySelectorAll(".slideshow .slide");
+            slides.forEach(s => s.classList.remove("active"));
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }
+        setInterval(headerSlideshow, 4000);
+
+        // Modal
+        function openModal(src) {
+            document.getElementById("modal-img").src = src;
+            document.getElementById("modal").style.display = "flex";
+        }
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+        }
+
+        // Céges slideshow
+        function showSlideshow(images) {
+            let i = 0;
+            openModal(images[i]);
+            let interval = setInterval(() => {
+                i++;
+                if (i >= images.length) {
+                    clearInterval(interval);
+                } else {
+                    openModal(images[i]);
+                }
+            }, 2000);
+        }
+
+        // Tooltip
+        const boxes = document.querySelectorAll('.ceg-box');
+        const tooltip = document.getElementById('tooltip');
+
+        boxes.forEach(box => {
+            box.addEventListener('mousemove', e => {
+                const info = box.getAttribute('data-info');
+                tooltip.style.display = 'block';
+                tooltip.style.left = e.clientX + 15 + 'px';
+                tooltip.style.top = e.clientY + 15 + 'px';
+                tooltip.innerText = info;
+            });
+
+            box.addEventListener('mouseleave', () => {
+                tooltip.style.display = 'none';
+            });
+        });
+
+        // Scroll trigger
+        const cel = document.getElementById('cel');
+        window.addEventListener('scroll', () => {
+            const top = cel.getBoundingClientRect().top;
+            if (top < window.innerHeight - 100) {
+                cel.classList.add('show');
+            }
+        });
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+        window.addEventListener('load', () => {
+            document.querySelector('header h1').classList.add('show');
+        });
+        window.addEventListener('load', () => {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        });
+        // 💥 Betöltéskor animáció
+        window.addEventListener('load', () => {
+            // Fade-in az egész oldal
+            document.body.classList.add('loaded');
+
+            // Header beúszás
+            document.querySelector('header h1').classList.add('show');
+
+            // Fade-up szekciók
+            document.querySelectorAll('.fade-up').forEach(el => el.classList.add('show'));
+
+            // Cégek dobozai animáltan jelennek meg, kis késleltetéssel
+            const cegBoxes = document.querySelectorAll('.ceg');
+            cegBoxes.forEach((box, index) => {
+                setTimeout(() => {
+                    box.classList.add('show');
+                }, index * 100); // 100ms késleltetés egymás után
+            });
+
+            // Konfetti effekt
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        });
+        const floatingBg = document.getElementById('floating-bg');
+
+        for (let i = 0; i < 25; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.style.width = `${Math.random() * 20 + 10}px`;
+            bubble.style.height = bubble.style.width;
+            bubble.style.background = `rgba(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255}, 0.5)`;
+            bubble.style.left = `${Math.random() * 100}vw`;
+            bubble.style.animationDuration = `${Math.random() * 15 + 10}s`;
+            bubble.style.animationDelay = `${Math.random() * 10}s`;
+            floatingBg.appendChild(bubble);
+        }
+    </script>
+
+
+</body>
+</html>
